@@ -224,7 +224,7 @@ const server = http.createServer((req, res) => {
         return res.end(html);
     }
 
-    addonInterface(req, res, () => {
+    addonInterface.interface(req, res, () => {.
         res.writeHead(404);
         res.end();
     });
