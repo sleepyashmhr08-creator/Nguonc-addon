@@ -1,4 +1,4 @@
-const { addonBuilder } = require('stremio-addon-sdk');
+const { addonBuilder, getRouter } = require('stremio-addon-sdk');
 const axios = require('axios');
 const http = require('http');
 
@@ -191,6 +191,7 @@ builder.defineStreamHandler(async (args) => {
 });
 
 const addonInterface = builder.getInterface();
+const addonRouter = getRouter(addonInterface);
 
 const server = http.createServer((req, res) => {
     const reqUrl = new URL(req.url, getBaseUrl(req));
@@ -224,7 +225,7 @@ const server = http.createServer((req, res) => {
         return res.end(html);
     }
 
-    addonInterface.interface(req, res, () => {
+    addonRouter(req, res, () => {
         res.writeHead(404);
         res.end();
     });
@@ -233,4 +234,3 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, '0.0.0.0', () => {
     console.log(`🚀 Addon NguonC đang chạy tại port ${PORT}`);
 });
-                  
